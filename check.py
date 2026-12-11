@@ -28,6 +28,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(ROOT, "data", "cache")
 OUT = os.environ.get("BYB_OUT") or os.path.join(ROOT, "out")
 GT = "https://api.geckoterminal.com/api/v2"
+CG_PRO = "https://pro-api.coingecko.com/api/v3/onchain"
+CG_KEY = os.environ.get("COINGECKO_ANALYST_KEY") or ""
 JUP = "https://lite-api.jup.ag/tokens/v2"
 RPCS = [u.strip() for u in (os.environ.get("SOLANA_RPC") or "").split(",") if u.strip()] or [
     "https://api.mainnet-beta.solana.com",
@@ -45,7 +47,24 @@ def _cache_path(url: str, body: str | None) -> str:
     return os.path.join(CACHE, key + ".json")
 
 
-def http_json(url: str, body: str | None = None, tries: int = 3) -> dict | list:
+def cg_headers() -> dict:
+    h = dict(UA)
+    if CG_KEY:
+        h["x-cg-pro-api-key"] = CG_KEY
+    return h
+
+
+def cg_get(path: str) -> dict:
+    """CoinGecko onchain API: Analyst-plan host when a key is present, free GeckoTerminal host otherwise."""
+    if CG_KEY:
+        try:
+            return http_json(CG_PRO + path, headers=cg_headers())
+        except Exception:  # noqa: BLE001
+            pass
+    return http_json(GT + path)
+
+
+def http_json(url: str, body: str | None = None, tries: int = 3, headers: dict | None = None) -> dict | list:
     os.makedirs(CACHE, exist_ok=True)
     path = _cache_path(url, body)
     if os.path.exists(path) and time.time() - os.path.getmtime(path) < TTL:
@@ -54,7 +73,7 @@ def http_json(url: str, body: str | None = None, tries: int = 3) -> dict | list:
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, data=(body or "").encode() if body else None, headers=UA)
+            req = urllib.request.Request(url, data=(body or "").encode() if body else None, headers=headers or UA)
             if body:
                 req.add_header("Content-Type", "application/json")
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -105,9 +124,47 @@ def jup_token(mint: str) -> dict:
     return (rows or [{}])[0] if rows else {}
 
 
+def _yn(v):
+    """CoinGecko answers yes/no/unknown as strings; None means we do not know."""
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, str):
+        w = v.strip().lower()
+        if w in ("no", "false", "none", ""):
+            return False
+        if w in ("yes", "true"):
+            return True
+    return None
+
+
+def cg_token_info(mint: str) -> dict:
+    """CoinGecko token info: holder distribution, mint/freeze authority, honeypot flag, dev bag, GT score."""
+    try:
+        d = cg_get(f"/networks/solana/tokens/{mint}/info")
+    except Exception:  # noqa: BLE001
+        return {}
+    a = (d.get("data") or {}).get("attributes") or {}
+    h = a.get("holders") or {}
+    dist = h.get("distribution_percentage") or {}
+    return {
+        "name": a.get("name"), "symbol": a.get("symbol"), "decimals": a.get("decimals"),
+        "holders_count": h.get("count"),
+        "top10_pct": f(dist.get("top_10")),
+        "mint_authority": a.get("mint_authority"),
+        "freeze_authority": a.get("freeze_authority"),
+        "mint_live": _yn(a.get("mint_authority")),
+        "freeze_live": _yn(a.get("freeze_authority")),
+        "is_honeypot": _yn(a.get("is_honeypot")),
+        "dev_pct": f(a.get("developer_holding_percentage")),
+        "gt_score": f(a.get("gt_score")),
+        "gt_verified": a.get("gt_verified"),
+        "categories": a.get("categories"),
+    }
+
+
 def gt_pools(mint: str) -> list[dict]:
     try:
-        d = http_json(f"{GT}/networks/solana/tokens/{mint}/pools?page=1")
+        d = cg_get(f"/networks/solana/tokens/{mint}/pools?page=1")
     except Exception:  # noqa: BLE001
         return []
     rows = []
@@ -176,6 +233,7 @@ def age_hours(iso: str | None) -> float | None:
 # ---------------------------------------------------------------- analysis
 def analyse(mint: str, notional: float = 250.0) -> dict:
     t = jup_token(mint)
+    cg = cg_token_info(mint)
     audit = t.get("audit") or {}
     s24 = t.get("stats24h") or {}
     pools = gt_pools(mint)
@@ -196,14 +254,22 @@ def analyse(mint: str, notional: float = 250.0) -> dict:
     if not supply and ma.get("supply_raw"):
         supply = ma["supply_raw"] / (10 ** (ma.get("decimals") or 0))
 
-    mint_auth = t.get("mintAuthority") if "mintAuthority" in t else ma.get("mint_authority")
-    freeze_auth = t.get("freezeAuthority") if "freezeAuthority" in t else ma.get("freeze_authority")
+    # authorities: CoinGecko's own answer first, then Jupiter, then the mint account
+    if cg and cg.get("mint_live") is not None:
+        mint_auth, freeze_auth = cg.get("mint_authority"), cg.get("freeze_authority")
+    else:
+        mint_auth = t.get("mintAuthority") if "mintAuthority" in t else ma.get("mint_authority")
+        freeze_auth = t.get("freezeAuthority") if "freezeAuthority" in t else ma.get("freeze_authority")
     mint_disabled = audit.get("mintAuthorityDisabled")
     freeze_disabled = audit.get("freezeAuthorityDisabled")
-    if mint_disabled is None and "mintAuthority" in t:
-        mint_disabled = t.get("mintAuthority") is None
-    if freeze_disabled is None and "freezeAuthority" in t:
-        freeze_disabled = t.get("freezeAuthority") is None
+    if cg.get("mint_live") is not None:
+        mint_disabled = not cg["mint_live"]
+        freeze_disabled = None if cg.get("freeze_live") is None else (not cg["freeze_live"])
+    else:
+        if "mintAuthority" in t:
+            mint_disabled = t.get("mintAuthority") is None
+        if "freezeAuthority" in t:
+            freeze_disabled = t.get("freezeAuthority") is None
 
     liq = f(t.get("liquidity")) or (pool or {}).get("reserve_usd") or 0.0
     impact = round(2 * notional / (liq + notional) * 100, 2) if liq > 0 else None
@@ -221,8 +287,8 @@ def analyse(mint: str, notional: float = 250.0) -> dict:
 
     x = {
         "mint": mint,
-        "name": t.get("name"),
-        "symbol": t.get("symbol"),
+        "name": t.get("name") or cg.get("name"),
+        "symbol": t.get("symbol") or cg.get("symbol"),
         "icon": t.get("icon"),
         "verified": t.get("isVerified"),
         "tags": t.get("tags"),
@@ -231,10 +297,12 @@ def analyse(mint: str, notional: float = 250.0) -> dict:
         "fdv_usd": f(t.get("fdv")),
         "mcap_usd": f(t.get("mcap")),
         "supply": supply,
-        "holder_count": t.get("holderCount"),
-        "top10_pct": f(audit.get("topHoldersPercentage")),
-        "holder_source": "JUP" if audit.get("topHoldersPercentage") is not None else None,
-        "dev_pct": f(audit.get("devBalancePercentage")),
+        "holder_count": cg.get("holders_count") or t.get("holderCount"),
+        "top10_pct": cg.get("top10_pct") if cg.get("top10_pct") is not None else f(audit.get("topHoldersPercentage")),
+        "holder_source": "CG" if cg.get("top10_pct") is not None else ("JUP" if audit.get("topHoldersPercentage") is not None else None),
+        "is_honeypot": cg.get("is_honeypot"),
+        "gt_score": cg.get("gt_score"),
+        "dev_pct": cg.get("dev_pct") if cg.get("dev_pct") is not None else f(audit.get("devBalancePercentage")),
         "dev_mints": audit.get("devMints"),
         "mint_authority": mint_auth,
         "freeze_authority": freeze_auth,
@@ -278,6 +346,8 @@ def score(x: dict) -> tuple[list[dict], int, dict]:
     def ok(label: str, detail: str):
         flags.append({"points": 0, "label": label, "detail": detail, "level": "ok"})
 
+    if x.get("is_honeypot"):
+        cut(40, "CoinGecko flags this token as a honeypot", "trades that buy but cannot sell were detected onchain")
     # authorities
     if x["mint_disabled"] is False:
         cut(15, "The issuer can mint more", "mint authority is still live — new supply can appear without asking holders")
@@ -339,6 +409,9 @@ def score(x: dict) -> tuple[list[dict], int, dict]:
     tr = x.get("traders_24h")
     if tr is not None and tr < 30:
         cut(5, "Almost no one is trading it", f"{tr} traders in 24h")
+    gts = x.get("gt_score")
+    if gts is not None and gts < 40:
+        cut(6, "CoinGecko's own quality score is low", f"GT score {gts:.0f}/100 across liquidity, volume and holders")
 
     s = max(0, min(100, s))
     if s >= 80:
@@ -396,20 +469,22 @@ def render(x: dict) -> str:
     auth_frz = ("revoked — nobody can freeze you" if x["freeze_disabled"] else
                 ("live — balances can be frozen" if x["freeze_disabled"] is False else "unknown"))
     rows = [
-        ("Supply", f'{x["supply"]:,.0f} {sym}' if x.get("supply") else "—", "JUP"),
-        ("Mint authority", auth_mint, "JUP/RPC"),
-        ("Freeze authority", auth_frz, "JUP/RPC"),
-        ("Top 10 holders", pct(t10), "JUP"),
+        ("Supply", f'{x["supply"]:,.0f} {sym}' if x.get("supply") else "—", "CG"),
+        ("Mint authority", auth_mint, "CG"),
+        ("Freeze authority", auth_frz, "CG"),
+        ("Honeypot flag", "flagged — selling may be blocked" if x.get("is_honeypot") else ("not flagged" if x.get("is_honeypot") is False else "—"), "CG"),
+        ("CoinGecko quality score", f'{x["gt_score"]:.0f}/100' if x.get("gt_score") is not None else "—", "CG"),
+        ("Top 10 holders", pct(t10), "CG" if x.get("holder_source") == "CG" else "JUP"),
+        ("Holders", f'{x["holder_count"]:,}' if x.get("holder_count") else "—", "CG"),
         ("Deployer wallet holds", pct(x.get("dev_pct"), 2) + (f' · {x["dev_mints"]} token{"s" if (x.get("dev_mints") or 0) != 1 else ""} minted' if x.get("dev_mints") is not None else ""), "JUP"),
-        ("Holders", f'{x["holder_count"]:,}' if x.get("holder_count") else "—", "JUP"),
         ("Routed liquidity", money(x.get("liquidity_usd")), "JUP"),
-        ("Deepest single pool", money(x.get("gt_liquidity_usd")), "GT"),
+        ("Deepest single pool", money(x.get("gt_liquidity_usd")), "CG"),
         ("24h volume", money(x.get("volume_24h_usd")), "JUP"),
         ("24h buys / sells", f'{money(x.get("buy_usd_24h"))} / {money(x.get("sell_usd_24h"))}', "JUP"),
         ("Organic share of volume", pct(og), "JUP"),
         ("Traders / net buyers, 24h", f'{x.get("traders_24h")} / {x.get("net_buyers_24h")}', "JUP"),
-        ("Market age", age_txt, "JUP/GT"),
-        ("48h high-low range", pct(x.get("range_48h_pct")), "GT"),
+        ("Market age", age_txt, "CG/JUP"),
+        ("48h high-low range", pct(x.get("range_48h_pct")), "CG"),
         ("Fully diluted value", money(x.get("fdv_usd")), "JUP"),
     ]
     rows_html = "".join(f'<tr><th>{escape(a)}</th><td>{escape(b)}</td><td class="src">{c}</td></tr>' for a, b, c in rows)
@@ -472,7 +547,7 @@ footer{{margin-top:26px;color:#6b7891;font-size:12px;line-height:1.7}}
   </div>
   <div class="card"><h3>Who holds the supply</h3>
     <div class="big">{pct(t10)}</div>
-    <div class="sub">top 10 holders{f' · {x["holder_count"]:,} holders in total' if x.get('holder_count') else ''}</div>
+    <div class="sub">top 10 holders, pool vaults included{f' · {x["holder_count"]:,} holders in total' if x.get('holder_count') else ''}</div>
     {bar(t10 or 0, 'bad' if (t10 or 0) >= 70 else ('warn' if (t10 or 0) >= 50 else 'ok'))}
     {dev_line}
   </div>
@@ -495,7 +570,7 @@ footer{{margin-top:26px;color:#6b7891;font-size:12px;line-height:1.7}}
 <table>{rows_html}</table></div>
 
 <footer>
-Read at {escape(x['as_of'])}. Onchain pool, price and trade data by CoinGecko (GeckoTerminal API, tagged <b>GT</b>); token supply, holder and flow data by Jupiter (tagged <b>JUP</b>); the mint account read directly from Solana mainnet RPC (tagged <b>RPC</b>).
+Read at {escape(x['as_of'])}. Token information, holder distribution, mint and freeze authority, the honeypot flag, pool depth, price and trade history are <b>CoinGecko</b> onchain data (tagged <b>CG</b>, read with a CoinGecko Analyst API key); 24-hour flow, organic score and traders come from Jupiter (tagged <b>JUP</b>); the mint account is read directly from Solana mainnet RPC (tagged <b>RPC</b>).
 This card measures what is checkable onchain. It is not an audit, it is not financial advice, and it says nothing
 about anyone's intent: a token can score well and still go to zero, and a careful team can score badly on age or
 liquidity alone. The scoring rule is written out in <span style="font-family:ui-monospace,Menlo,monospace">README.md</span>;

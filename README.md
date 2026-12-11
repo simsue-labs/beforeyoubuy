@@ -84,9 +84,13 @@ footer repeats the split.
 
 | tag | source | what it gives |
 |---|---|---|
-| JUP | Jupiter token API v2 (`lite-api.jup.ag/tokens/v2`) | supply, authorities, top-10 and deployer share, holder count, organic score, 24h flow and traders |
-| GT | **CoinGecko** GeckoTerminal onchain API (`api.geckoterminal.com/api/v2`) | the deepest pool for the mint, its depth, its history, the trades behind the price impact |
+| CG | **CoinGecko** onchain API (`pro-api.coingecko.com/api/v3/onchain`, Analyst key; falls back to the free `api.geckoterminal.com/api/v2`) | token info — holder distribution, mint and freeze authority, honeypot flag, developer holding, GT quality score — and every pool: depth, creation time, 24h volume, trades, hourly candles |
+| JUP | Jupiter token API v2 (`lite-api.jup.ag/tokens/v2`) | 24h buy/sell flow, traders and net buyers, organic score, deployer mint count |
 | RPC | Solana JSON-RPC (`api.mainnet-beta.solana.com`) | the mint account itself, as a cross-check on the authorities |
+
+Top-10 holder share is CoinGecko's `holders.distribution_percentage.top_10`: it counts every
+account holding the mint, pool vaults included, so a heavily pooled token reads higher here
+than a wallet-only count would.
 
 Price impact is the constant-product estimate for a one-sided buy against the deepest
 pool's routed liquidity, `2·x/(L+x)`. It is an estimate: real routers split an order across
@@ -96,6 +100,10 @@ pools, which usually makes the true impact smaller, never larger.
 
 The pool side of every card is CoinGecko data, asked for by mint address:
 
+- `GET /networks/solana/tokens/{mint}/info` — the token itself: `holders.count` and
+  `holders.distribution_percentage`, `mint_authority` / `freeze_authority` (yes/no),
+  `is_honeypot`, `developer_holding_percentage`, `gt_score`. This is the block that decides
+  whether the issuer can change the rules on a holder, in one call, from CoinGecko.
 - `GET /networks/solana/tokens/{mint}/pools` — every pool that trades the token: depth in USD,
   24h volume, creation time, 24h price change. The deepest pool becomes the card's reference
   market, and its depth is the denominator of the price-impact estimate.
