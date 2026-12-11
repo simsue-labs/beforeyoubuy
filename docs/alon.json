@@ -49,7 +49,7 @@
  "price_impact_pct": 22.72,
  "range_48h_pct": null,
  "pool_flow_24h": {},
- "as_of": "2026-12-11 14:30 UTC",
+ "as_of": "2026-12-11 14:34 UTC",
  "sources": {
   "JUP": "https://lite-api.jup.ag/tokens/v2",
   "GT": "https://api.geckoterminal.com/api/v2",

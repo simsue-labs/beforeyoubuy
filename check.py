@@ -400,7 +400,7 @@ def render(x: dict) -> str:
         ("Mint authority", auth_mint, "JUP/RPC"),
         ("Freeze authority", auth_frz, "JUP/RPC"),
         ("Top 10 holders", pct(t10), "JUP"),
-        ("Deployer wallet holds", pct(x.get("dev_pct"), 2) + (f' · {x["dev_mints"]} tokens minted' if x.get("dev_mints") is not None else ""), "JUP"),
+        ("Deployer wallet holds", pct(x.get("dev_pct"), 2) + (f' · {x["dev_mints"]} token{"s" if (x.get("dev_mints") or 0) != 1 else ""} minted' if x.get("dev_mints") is not None else ""), "JUP"),
         ("Holders", f'{x["holder_count"]:,}' if x.get("holder_count") else "—", "JUP"),
         ("Routed liquidity", money(x.get("liquidity_usd")), "JUP"),
         ("Deepest single pool", money(x.get("gt_liquidity_usd")), "GT"),
@@ -416,7 +416,7 @@ def render(x: dict) -> str:
 
     dev_line = ""
     if x.get("dev_pct") is not None:
-        dev_line = f'<div class="sub">Deployer wallet: {pct(x["dev_pct"], 2)} of supply' + (f' · {x["dev_mints"]} tokens minted' if x.get("dev_mints") is not None else "") + "</div>"
+        dev_line = f'<div class="sub">Deployer wallet: {pct(x["dev_pct"], 2)} of supply' + (f' · {x["dev_mints"]} token{"s" if (x.get("dev_mints") or 0) != 1 else ""} minted' if x.get("dev_mints") is not None else "") + "</div>"
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
