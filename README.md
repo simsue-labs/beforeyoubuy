@@ -7,40 +7,23 @@ what a normal buy would do to the price, whether the issuer can still mint or fr
 who holds the supply, which way the money moved in the last day, and whether the volume
 looks organic. One grade, and every number on the card names the source it came from.
 
-**80-second walkthrough:** [YouTube — 80s](https://youtu.be/zx8n_jghihs) · same file in the repo: [docs/beforeyoubuy-demo.mp4](docs/beforeyoubuy-demo.mp4)
-
-> Built for the CoinGecko **Long Tail: Consumer Apps** track on Solana, 1–15 December 2026. This is new work: the first commit is 2026-12-11 and there is no earlier version of this project.
+**80-second walkthrough:** [docs/beforeyoubuy-demo.mp4](docs/beforeyoubuy-demo.mp4)
 
 ## Run it
 
+Python 3.10+ and the standard library — nothing to install, no key, no wallet.
+
 ```bash
-# 1. dependencies
-python3 --version          # 3.10 or newer; standard library only, nothing to pip install
-
-# 2. configuration (all optional — there is no key, wallet or sign-up)
-#    .env.example lists the three variables; export only the ones you want to change
-export SOLANA_RPC=https://api.mainnet-beta.solana.com   # or your own endpoint
-
-# 3. run
-python3 check.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263   # Bonk
-python3 check.py <MINT_ADDRESS> --usd 1000                      # price impact for another order size
-python3 check.py --gallery                                      # rebuild every card in data/watchlist.json + index
+python3 check.py <MINT_ADDRESS>            # writes out/<symbol>.html and out/<symbol>.json
+python3 check.py <MINT> --usd 1000         # price impact for a different order size
+python3 check.py --gallery                 # rebuild every card in data/watchlist.json + index
 ```
 
-Expected output, one line per card, then the file it wrote:
+Pick any mint you like — `python3 check.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
+for Bonk, or a fresh address from Jupiter's `tokens/v2/recent`. The card is one HTML file with
+no external assets: open it, print it, or send it to someone.
 
-```
-Bonk  score=86 grade=A  liq=5,448,381 imp=0.01% top10=40.3971% age=34476.2h organic=2.3% -> /path/to/repo/out/bonk.html
-```
-
-Open `out/bonk.html` in a browser. Any mint works, including a fresh one from Jupiter's
-`tokens/v2/recent`. The card is one HTML file with no external assets: open it, print it, or
-send it to someone. With `BYB_OUT=docs python3 check.py --gallery` the same command rebuilds
-the published gallery.
-
-No API key, no wallet, no sign-up: it reads two public endpoints and one public RPC. Setting
-`COINGECKO_ANALYST_KEY` switches the CoinGecko host to the Analyst plan; without it the free
-host is used and the card is identical.
+No API key, no wallet, no sign-up: it reads two public endpoints and one public RPC.
 
 ![The gallery](docs/screenshot-gallery.png)
 
