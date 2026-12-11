@@ -7,7 +7,7 @@ what a normal buy would do to the price, whether the issuer can still mint or fr
 who holds the supply, which way the money moved in the last day, and whether the volume
 looks organic. One grade, and every number on the card names the source it came from.
 
-**80-second walkthrough:** [docs/beforeyoubuy-demo.mp4](docs/beforeyoubuy-demo.mp4)
+**80-second walkthrough:** [YouTube — 80s](https://youtu.be/zx8n_jghihs) · same file in the repo: [docs/beforeyoubuy-demo.mp4](docs/beforeyoubuy-demo.mp4)
 
 ```bash
 python3 check.py <MINT_ADDRESS>            # writes out/<symbol>.html and out/<symbol>.json
