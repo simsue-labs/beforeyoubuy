@@ -1,0 +1,8 @@
+[
+ {"mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "note": "A stablecoin, as the boring end of the scale", "notional": 1000},
+ {"mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "note": "The exchange token most Solana users already hold", "notional": 250},
+ {"mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "note": "A memecoin that survived two years", "notional": 250},
+ {"mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1", "note": "A tokenized stock on Solana — new kind of asset, same checks", "notional": 250},
+ {"mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump", "note": "Trending today: top 10 holders own most of it", "notional": 250},
+ {"mint": "G44iqXr1MzoCX1e2vZsfTb76a72MCJ2NuYsec3Ebpump", "note": "A launch from the last hour, shown to see the other end", "notional": 250}
+]

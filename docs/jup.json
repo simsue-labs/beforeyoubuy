@@ -1,0 +1,88 @@
+{
+ "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+ "name": "Jupiter",
+ "symbol": "JUP",
+ "icon": "https://static.datapi.jup.ag/token-icons/12254fdd34fa9a0ad62075bd3872df61e28584f9519fe00c744b71b514d4c3d7.webp",
+ "verified": true,
+ "tags": [
+  "defi",
+  "birdeye-trending",
+  "community",
+  "moonshot-verified",
+  "strict",
+  "verified"
+ ],
+ "price_usd": 0.1899467628375198,
+ "change_24h": -5.93851050286713,
+ "fdv_usd": 1303316926.1055968,
+ "mcap_usd": 630503435.0326351,
+ "supply": 6861485326.920008,
+ "holder_count": 834897,
+ "top10_pct": 14.983452662172775,
+ "holder_source": "JUP",
+ "dev_pct": null,
+ "dev_mints": 1,
+ "mint_authority": null,
+ "freeze_authority": null,
+ "mint_disabled": true,
+ "freeze_disabled": true,
+ "organic_score": 95.6389578165458,
+ "organic_label": "high",
+ "organic_share_pct": 6.7,
+ "liquidity_usd": 3265450,
+ "gt_liquidity_usd": 1314963,
+ "gt_pools": 20,
+ "main_pool": {
+  "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+  "name": "JUP / SOL",
+  "created_at": "2024-03-19T03:11:43Z",
+  "reserve_usd": 1314962.792,
+  "vol_24h": 656862.567457758,
+  "price_usd": 0.1904801227,
+  "change_24h": -6.26
+ },
+ "volume_24h_usd": 2952996,
+ "buy_usd_24h": 1444322,
+ "sell_usd_24h": 1508674,
+ "sell_share_pct": 51.1,
+ "traders_24h": 4884,
+ "net_buyers_24h": 1046,
+ "trades_24h": 57950,
+ "market_age_hours": 25124.9,
+ "notional": 250,
+ "price_impact_pct": 0.02,
+ "range_48h_pct": null,
+ "pool_flow_24h": {},
+ "as_of": "2026-12-11 14:30 UTC",
+ "sources": {
+  "JUP": "https://lite-api.jup.ag/tokens/v2",
+  "GT": "https://api.geckoterminal.com/api/v2",
+  "RPC": "https://api.mainnet-beta.solana.com"
+ },
+ "flags": [
+  {
+   "points": 0,
+   "label": "Fixed supply",
+   "detail": "mint authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 0,
+   "label": "Nobody can freeze you",
+   "detail": "freeze authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 0,
+   "label": "Trading looks organic",
+   "detail": "Jupiter organic score 96/100",
+   "level": "ok"
+  }
+ ],
+ "score": 100,
+ "verdict": {
+  "grade": "A",
+  "head": "Nothing unusual in these checks",
+  "tone": "ok"
+ }
+}

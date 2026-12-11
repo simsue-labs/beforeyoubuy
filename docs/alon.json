@@ -1,0 +1,102 @@
+{
+ "mint": "G44iqXr1MzoCX1e2vZsfTb76a72MCJ2NuYsec3Ebpump",
+ "name": "Alon",
+ "symbol": "ALON",
+ "icon": "https://static.datapi.jup.ag/token-icons/74bfb73d638b180d4179abe6219f13fa9446e86858e11de6fa137a92ea9f7fe6.webp",
+ "verified": null,
+ "tags": [
+  "unknown",
+  "token-2022"
+ ],
+ "price_usd": 2.080587121148289e-06,
+ "change_24h": -55.38239468359214,
+ "fdv_usd": 2080.587121148289,
+ "mcap_usd": 2080.587121148289,
+ "supply": 1000000000,
+ "holder_count": 11,
+ "top10_pct": 13.557611548731503,
+ "holder_source": "JUP",
+ "dev_pct": null,
+ "dev_mints": 1,
+ "mint_authority": null,
+ "freeze_authority": null,
+ "mint_disabled": true,
+ "freeze_disabled": true,
+ "organic_score": 0.0,
+ "organic_label": "low",
+ "organic_share_pct": 2.3,
+ "liquidity_usd": 1950,
+ "gt_liquidity_usd": 1627,
+ "gt_pools": 1,
+ "main_pool": {
+  "address": "BuQbAMkGMgLRVxs5b3QEUhJvLX5JY8dqsuCwVwN421vb",
+  "name": "ALON / SOL",
+  "created_at": "2026-12-11T14:26:00Z",
+  "reserve_usd": 1626.805,
+  "vol_24h": 10853.1198877937,
+  "price_usd": 2.099663956e-06,
+  "change_24h": -44.14
+ },
+ "volume_24h_usd": 10883,
+ "buy_usd_24h": 5558,
+ "sell_usd_24h": 5324,
+ "sell_share_pct": 48.9,
+ "traders_24h": 90,
+ "net_buyers_24h": 16,
+ "trades_24h": 241,
+ "market_age_hours": 0.1,
+ "notional": 250,
+ "price_impact_pct": 22.72,
+ "range_48h_pct": null,
+ "pool_flow_24h": {},
+ "as_of": "2026-12-11 14:30 UTC",
+ "sources": {
+  "JUP": "https://lite-api.jup.ag/tokens/v2",
+  "GT": "https://api.geckoterminal.com/api/v2",
+  "RPC": "https://api.mainnet-beta.solana.com"
+ },
+ "flags": [
+  {
+   "points": 0,
+   "label": "Fixed supply",
+   "detail": "mint authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 0,
+   "label": "Nobody can freeze you",
+   "detail": "freeze authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 15,
+   "label": "The market is brand new",
+   "detail": "the earliest market we can see opened 0h ago",
+   "level": "warn"
+  },
+  {
+   "points": 20,
+   "label": "Very little money in the pool",
+   "detail": "1,950 USD of routed liquidity",
+   "level": "warn"
+  },
+  {
+   "points": 20,
+   "label": "A normal order moves the price",
+   "detail": "a $250 buy moves the price about 22.72%",
+   "level": "warn"
+  },
+  {
+   "points": 12,
+   "label": "The volume does not look organic",
+   "detail": "Jupiter's organic score is low \u2014 much of the trading looks like bots or wash",
+   "level": "warn"
+  }
+ ],
+ "score": 33,
+ "verdict": {
+  "grade": "C",
+  "head": "Several red flags \u2014 treat this as a lottery ticket",
+  "tone": "bad"
+ }
+}

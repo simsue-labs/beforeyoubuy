@@ -1,0 +1,92 @@
+{
+ "mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
+ "name": "jelly-my-jelly",
+ "symbol": "jellyjelly",
+ "icon": "https://static.datapi.jup.ag/token-icons/38d5b88e48f516a52fbb30570c80a75c760a45d3fd2e2d7bfd1cba02a76f7b91.webp",
+ "verified": true,
+ "tags": [
+  "birdeye-trending",
+  "community",
+  "launchpad",
+  "moonshot-verified",
+  "verified",
+  "meme"
+ ],
+ "price_usd": 0.05180128529224739,
+ "change_24h": 16.09055471249167,
+ "fdv_usd": 51799522.89220466,
+ "mcap_usd": 51799522.89220466,
+ "supply": 999965977.677334,
+ "holder_count": 33818,
+ "top10_pct": 82.06384826459897,
+ "holder_source": "JUP",
+ "dev_pct": 1.8461307853159616,
+ "dev_mints": 1,
+ "mint_authority": null,
+ "freeze_authority": null,
+ "mint_disabled": true,
+ "freeze_disabled": true,
+ "organic_score": 60.7393536471659,
+ "organic_label": "medium",
+ "organic_share_pct": 0.3,
+ "liquidity_usd": 1855398,
+ "gt_liquidity_usd": 0,
+ "gt_pools": 0,
+ "main_pool": null,
+ "volume_24h_usd": 1543362,
+ "buy_usd_24h": 869842,
+ "sell_usd_24h": 673521,
+ "sell_share_pct": 43.6,
+ "traders_24h": 439,
+ "net_buyers_24h": 200,
+ "trades_24h": 15863,
+ "market_age_hours": 16335.0,
+ "notional": 250,
+ "price_impact_pct": 0.03,
+ "range_48h_pct": null,
+ "pool_flow_24h": {},
+ "as_of": "2026-12-11 14:30 UTC",
+ "sources": {
+  "JUP": "https://lite-api.jup.ag/tokens/v2",
+  "GT": "https://api.geckoterminal.com/api/v2",
+  "RPC": "https://api.mainnet-beta.solana.com"
+ },
+ "flags": [
+  {
+   "points": 0,
+   "label": "Fixed supply",
+   "detail": "mint authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 0,
+   "label": "Nobody can freeze you",
+   "detail": "freeze authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 25,
+   "label": "A handful of wallets hold most of it",
+   "detail": "top 10 holders own 82.1% of supply",
+   "level": "warn"
+  },
+  {
+   "points": 8,
+   "label": "The deployer still holds a bag",
+   "detail": "the deployer wallet holds 1.85% of supply",
+   "level": "warn"
+  },
+  {
+   "points": 5,
+   "label": "Some of the volume is not organic",
+   "detail": "Jupiter's organic score is medium",
+   "level": "warn"
+  }
+ ],
+ "score": 62,
+ "verdict": {
+  "grade": "B",
+  "head": "Read the flags before you buy",
+  "tone": "warn"
+ }
+}

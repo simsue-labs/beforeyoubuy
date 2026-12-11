@@ -1,0 +1,92 @@
+{
+ "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+ "name": "Bonk",
+ "symbol": "Bonk",
+ "icon": "https://static.datapi.jup.ag/token-icons/7461f749f396872bdba0559323970190e22056d87f08792ce597c00f3c23a6d0.webp",
+ "verified": true,
+ "tags": [
+  "birdeye-trending",
+  "community",
+  "moonshot-verified",
+  "strict",
+  "verified",
+  "meme"
+ ],
+ "price_usd": 1.8604580229607897e-06,
+ "change_24h": -1.718656574477333,
+ "fdv_usd": 163709615.6341494,
+ "mcap_usd": 163709615.6341494,
+ "supply": 87994253895402.02,
+ "holder_count": 1021498,
+ "top10_pct": 30.251488860984065,
+ "holder_source": "JUP",
+ "dev_pct": 1.6601314132812172e-07,
+ "dev_mints": 10,
+ "mint_authority": null,
+ "freeze_authority": null,
+ "mint_disabled": true,
+ "freeze_disabled": true,
+ "organic_score": 80.52162261303918,
+ "organic_label": "high",
+ "organic_share_pct": 2.1,
+ "liquidity_usd": 5454755,
+ "gt_liquidity_usd": 0,
+ "gt_pools": 0,
+ "main_pool": null,
+ "volume_24h_usd": 579981,
+ "buy_usd_24h": 294684,
+ "sell_usd_24h": 285297,
+ "sell_share_pct": 49.2,
+ "traders_24h": 3642,
+ "net_buyers_24h": 1117,
+ "trades_24h": 35534,
+ "market_age_hours": 31437.4,
+ "notional": 250,
+ "price_impact_pct": 0.01,
+ "range_48h_pct": null,
+ "pool_flow_24h": {},
+ "as_of": "2026-12-11 14:30 UTC",
+ "sources": {
+  "JUP": "https://lite-api.jup.ag/tokens/v2",
+  "GT": "https://api.geckoterminal.com/api/v2",
+  "RPC": "https://api.mainnet-beta.solana.com"
+ },
+ "flags": [
+  {
+   "points": 0,
+   "label": "Fixed supply",
+   "detail": "mint authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 0,
+   "label": "Nobody can freeze you",
+   "detail": "freeze authority has been revoked",
+   "level": "ok"
+  },
+  {
+   "points": 6,
+   "label": "Ownership is top-heavy",
+   "detail": "top 10 holders own 30.3% of supply",
+   "level": "warn"
+  },
+  {
+   "points": 8,
+   "label": "Serial launcher",
+   "detail": "this deployer has minted 10 tokens",
+   "level": "warn"
+  },
+  {
+   "points": 0,
+   "label": "Trading looks organic",
+   "detail": "Jupiter organic score 81/100",
+   "level": "ok"
+  }
+ ],
+ "score": 86,
+ "verdict": {
+  "grade": "A",
+  "head": "Nothing unusual in these checks",
+  "tone": "ok"
+ }
+}

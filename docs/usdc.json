@@ -1,0 +1,87 @@
+{
+ "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+ "name": "USD Coin",
+ "symbol": "USDC",
+ "icon": "https://static.datapi.jup.ag/token-icons/6c4e5669d2a438653105399865445682e4a6cb51e19e1e61dc97578cd27bb9b2.webp",
+ "verified": true,
+ "tags": [
+  "verified",
+  "stable",
+  "community",
+  "moonshot-verified",
+  "strict"
+ ],
+ "price_usd": 0.9997904119099651,
+ "change_24h": -3.679352601147556e-05,
+ "fdv_usd": 8564254555.766045,
+ "mcap_usd": 8564254555.766045,
+ "supply": 8566049897.803269,
+ "holder_count": 5248202,
+ "top10_pct": 24.076165603398323,
+ "holder_source": "JUP",
+ "dev_pct": 2.3394464472053954e-07,
+ "dev_mints": 1,
+ "mint_authority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+ "freeze_authority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+ "mint_disabled": false,
+ "freeze_disabled": false,
+ "organic_score": 100.0,
+ "organic_label": "high",
+ "organic_share_pct": 4.4,
+ "liquidity_usd": 323084351,
+ "gt_liquidity_usd": 5946930099,
+ "gt_pools": 20,
+ "main_pool": {
+  "address": "6nZfZE76wXYCSnRwmpQs1Dvz9QqyYNEzffDRUccHKvQy",
+  "name": "MONERO / USDC",
+  "created_at": "2026-12-05T05:48:22Z",
+  "reserve_usd": 5946930098.8048,
+  "vol_24h": 355879.365722288,
+  "price_usd": 280.8135154814,
+  "change_24h": -0.26
+ },
+ "volume_24h_usd": 835913291,
+ "buy_usd_24h": 419269596,
+ "sell_usd_24h": 416643695,
+ "sell_share_pct": 49.8,
+ "traders_24h": 176102,
+ "net_buyers_24h": 26046,
+ "trades_24h": 5184418,
+ "market_age_hours": 49996.4,
+ "notional": 1000,
+ "price_impact_pct": 0.0,
+ "range_48h_pct": null,
+ "pool_flow_24h": {},
+ "as_of": "2026-12-11 14:29 UTC",
+ "sources": {
+  "JUP": "https://lite-api.jup.ag/tokens/v2",
+  "GT": "https://api.geckoterminal.com/api/v2",
+  "RPC": "https://api.mainnet-beta.solana.com"
+ },
+ "flags": [
+  {
+   "points": 15,
+   "label": "The issuer can mint more",
+   "detail": "mint authority is still live \u2014 new supply can appear without asking holders",
+   "level": "warn"
+  },
+  {
+   "points": 10,
+   "label": "Your balance can be frozen",
+   "detail": "a freeze authority is live and can lock token accounts",
+   "level": "warn"
+  },
+  {
+   "points": 0,
+   "label": "Trading looks organic",
+   "detail": "Jupiter organic score 100/100",
+   "level": "ok"
+  }
+ ],
+ "score": 75,
+ "verdict": {
+  "grade": "B",
+  "head": "Read the flags before you buy",
+  "tone": "warn"
+ }
+}

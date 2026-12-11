@@ -1,0 +1,87 @@
+{
+ "mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+ "name": "Micron Technology - Backpack Securities",
+ "symbol": "MU",
+ "icon": "https://static.datapi.jup.ag/token-icons/975a31c528c85444a5487dab1e166728b2e3f967e856a419c28be29dec1482b1.webp",
+ "verified": true,
+ "tags": [
+  "verified",
+  "rwa",
+  "backpack",
+  "stocks",
+  "token-2022"
+ ],
+ "price_usd": 729.9487840189071,
+ "change_24h": 0.9338834054302562,
+ "fdv_usd": 5725935.875268438,
+ "mcap_usd": 5725935.875268438,
+ "supply": 7844.298121496871,
+ "holder_count": 6971,
+ "top10_pct": 22.53326408241423,
+ "holder_source": "JUP",
+ "dev_pct": null,
+ "dev_mints": 9,
+ "mint_authority": "6XPofT3JgdoZAkUxqAbYZLNbsDvBCkDqrEWeaTiQKRBD",
+ "freeze_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+ "mint_disabled": false,
+ "freeze_disabled": false,
+ "organic_score": 59.212020335019304,
+ "organic_label": "medium",
+ "organic_share_pct": 0.0,
+ "liquidity_usd": 1655541,
+ "gt_liquidity_usd": 3491698,
+ "gt_pools": 20,
+ "main_pool": {
+  "address": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+  "name": "MU / USDC",
+  "created_at": "2026-06-22T14:13:27Z",
+  "reserve_usd": 3491698.02,
+  "vol_24h": 11625760.0350551,
+  "price_usd": 731.6902803428,
+  "change_24h": 0.43
+ },
+ "volume_24h_usd": 17266747,
+ "buy_usd_24h": 8737492,
+ "sell_usd_24h": 8529255,
+ "sell_share_pct": 49.4,
+ "traders_24h": 286,
+ "net_buyers_24h": 85,
+ "trades_24h": 27294,
+ "market_age_hours": 4138.3,
+ "notional": 250,
+ "price_impact_pct": 0.03,
+ "range_48h_pct": null,
+ "pool_flow_24h": {},
+ "as_of": "2026-12-11 14:30 UTC",
+ "sources": {
+  "JUP": "https://lite-api.jup.ag/tokens/v2",
+  "GT": "https://api.geckoterminal.com/api/v2",
+  "RPC": "https://api.mainnet-beta.solana.com"
+ },
+ "flags": [
+  {
+   "points": 15,
+   "label": "The issuer can mint more",
+   "detail": "mint authority is still live \u2014 new supply can appear without asking holders",
+   "level": "warn"
+  },
+  {
+   "points": 10,
+   "label": "Your balance can be frozen",
+   "detail": "a freeze authority is live and can lock token accounts",
+   "level": "warn"
+  },
+  {
+   "points": 5,
+   "label": "Some of the volume is not organic",
+   "detail": "Jupiter's organic score is medium",
+   "level": "warn"
+  }
+ ],
+ "score": 70,
+ "verdict": {
+  "grade": "B",
+  "head": "Read the flags before you buy",
+  "tone": "warn"
+ }
+}

@@ -1,1 +1,96 @@
 # Before You Buy
+
+**Live cards → https://simsue-labs.github.io/beforeyoubuy/**
+
+Paste a Solana token mint, get one card that a person who has never used a DEX can read:
+what a normal buy would do to the price, whether the issuer can still mint or freeze,
+who holds the supply, which way the money moved in the last day, and whether the volume
+looks organic. One grade, and every number on the card names the source it came from.
+
+```bash
+python3 check.py <MINT_ADDRESS>            # writes out/<symbol>.html and out/<symbol>.json
+python3 check.py <MINT> --usd 1000         # price impact for a different order size
+python3 check.py --gallery                 # rebuild every card in data/watchlist.json + index
+```
+
+No API key, no wallet, no sign-up: it reads two public endpoints and one public RPC.
+
+![The gallery](docs/screenshot-gallery.png)
+
+![One card, top to bottom](docs/screenshot-card.png)
+
+## Why this exists
+
+Solana's long tail is thousands of tokens launched per day. The tools that check them are
+built for people who already know what "mint authority" and "top 10 holders" mean, and
+they show twenty numbers without saying which ones matter. A newcomer's actual question is
+narrow: *if I spend $250 here, can I get it back, and who can change the rules on me?*
+
+Before You Buy answers that in six blocks, each with one number and one sentence:
+
+| block | the question it answers | data |
+|---|---|---|
+| Your order moves the price | what does my size cost me, before the fee | deepest pool depth (GT) |
+| Who holds the supply | can a few wallets dump on me | top-10 share, deployer bag, holder count (JUP) |
+| Which way the money is moving | are people leaving | 24h buy vs sell volume (JUP) |
+| Can you get out | is there enough liquidity to sell into | routed liquidity, market age (JUP/GT) |
+| Is the trading real | is this volume people, or bots | Jupiter organic score and organic share |
+| Every number | what exactly was measured, and where | all of the above, labelled |
+
+## The score
+
+The grade is not a model. It is a fixed list of deductions, printed on every card, so the
+reader can disagree with the arithmetic instead of the vibe:
+
+| check | deduction |
+|---|---|
+| mint authority still live | −15 |
+| freeze authority still live | −10 |
+| top 10 holders ≥ 70% / ≥ 50% / ≥ 30% | −25 / −15 / −6 |
+| deployer wallet ≥ 10% / ≥ 0.5% | −15 / −8 |
+| deployer has minted ≥ 10 tokens | −8 |
+| earliest market < 48h / < 7 days old | −15 / −8 |
+| liquidity < $20k / < $100k | −20 / −10 |
+| $order impact ≥ 3% / ≥ 1% | −20 / −10 |
+| Jupiter organic score low / medium | −12 / −5 |
+| sells ≥ 70% of 24h volume | −10 |
+| 24h volume < $10k | −10 |
+| fewer than 30 traders in 24h | −5 |
+
+A ≥ 80 *nothing unusual in these checks*, B 60–79 *read the flags*, C < 60 *several red
+flags*. A stablecoin scores 75 because its issuer really can mint and freeze — the card
+reports the ability, not a verdict on the issuer. A two-day-old launch scores 33 for the
+same reason, on a crowd of facts that are all true and all checkable.
+
+## What it is not
+
+Not an audit, not financial advice, and not a claim about anyone's intent. It measures
+things that are onchain and public. A card can score 100 and the token can still go to zero;
+a careful team can score badly on age and liquidity alone. The card says what was measured,
+when, and where — nothing more.
+
+## Sources
+
+| tag | source | what it gives |
+|---|---|---|
+| JUP | Jupiter token API v2 (`lite-api.jup.ag/tokens/v2`) | supply, authorities, top-10 and deployer share, holder count, organic score, 24h flow and traders |
+| GT | GeckoTerminal onchain API (`api.geckoterminal.com/api/v2`, CoinGecko) | the deepest pool for the mint, its depth, its history, the trades behind the price impact |
+| RPC | Solana JSON-RPC (`api.mainnet-beta.solana.com`) | the mint account itself, as a cross-check on the authorities |
+
+Price impact is the constant-product estimate for a one-sided buy against the deepest
+pool's routed liquidity, `2·x/(L+x)`. It is an estimate: real routers split an order across
+pools, which usually makes the true impact smaller, never larger.
+
+## Files
+
+```
+check.py                 fetch → measure → score → render, one file
+data/watchlist.json      the six demo cards (mint + the note shown in the gallery)
+docs/                    the published cards and index.html (GitHub Pages root)
+out/                     your own runs (git-ignored)
+```
+
+Deterministic and dependency-free: Python 3.10+, standard library only. Every fetch is
+cached for 10 minutes in `data/cache/`, so a re-run of `--gallery` costs nothing.
+
+MIT licensed.

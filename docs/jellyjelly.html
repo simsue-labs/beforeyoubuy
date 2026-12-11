@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before You Buy — jellyjelly</title>
+<style>
+:root{--bg:#0b0d12;--card:#141821;--ink:#eef1f7;--dim:#9aa5b8;--ok:#3ddc97;--warn:#ffb02e;--bad:#ff5a5f;--line:#232a37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+.brand{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+h1{font-size:30px;margin:8px 0 2px;letter-spacing:-.01em}
+.mint{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#5b6a85;word-break:break-all}
+.verdict{margin:20px 0 8px;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;gap:18px;align-items:center}
+.grade{font-size:40px;font-weight:700;line-height:1;width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:#1d2330;flex:0 0 auto}
+.grade.ok{color:var(--ok)} .grade.warn{color:var(--warn)} .grade.bad{color:var(--bad)}
+.verdict h2{margin:0;font-size:19px} .verdict p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.big{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:13px;margin-top:4px}
+.bar{height:8px;background:#1d2330;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar span{display:block;height:100%;background:var(--ok)}
+.bar span.warn{background:var(--warn)} .bar span.bad{background:var(--bad)}
+ul.flags{list-style:none;padding:0;margin:0}
+ul.flags li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
+ul.flags li:last-child{border-bottom:0}
+ul.flags b{font-weight:600;font-size:15px} ul.flags span{color:var(--warn);font-variant-numeric:tabular-nums}
+ul.flags li.ok span{color:var(--ok)} ul.flags li.bad span{color:var(--bad)}
+ul.flags em{grid-column:1/-1;font-style:normal;color:var(--dim);font-size:13px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+th{font-weight:400;color:var(--dim)} td{font-variant-numeric:tabular-nums;text-align:right}
+td.src{color:#4f5d76;font-size:10px;text-align:right;width:52px;letter-spacing:.04em}
+footer{margin-top:26px;color:#6b7891;font-size:12px;line-height:1.7}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body><div class="wrap">
+<div class="brand">Before You Buy · Solana token card</div>
+<h1>jellyjelly · jelly-my-jelly</h1>
+<div class="mint">FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump</div>
+
+<div class="verdict">
+  <div class="grade warn">B</div>
+  <div><h2>Read the flags before you buy</h2>
+  <p>62/100 after the checks below · $0.0518 · +16.1% in 24h</p></div>
+</div>
+
+<div class="grid">
+  <div class="card"><h3>Your order moves the price</h3>
+    <div class="big">0.03%</div>
+    <div class="sub">estimated impact of a $250 buy in the deepest pool, before the DEX fee</div>
+    <div class="bar"><span class="ok" style="width:0.3%"></span></div>
+  </div>
+  <div class="card"><h3>Who holds the supply</h3>
+    <div class="big">82.1%</div>
+    <div class="sub">top 10 holders · 33,818 holders in total</div>
+    <div class="bar"><span class="bad" style="width:82.1%"></span></div>
+    <div class="sub">Deployer wallet: 1.85% of supply · 1 tokens minted</div>
+  </div>
+  <div class="card"><h3>Which way the money is moving</h3>
+    <div class="big">43.6% sells</div>
+    <div class="sub">$869.8k bought · $673.5k sold in 24h</div>
+    <div class="bar"><span class="ok" style="width:43.6%"></span></div>
+  </div>
+  <div class="card"><h3>Is the trading real</h3>
+    <div class="big">Medium · 61/100</div>
+    <div class="sub">Jupiter organic score · 0% of volume flagged organic · 439 traders in 24h. Majors trade through routing and arbitrage, which the score counts as non-organic, so read the label before the share.</div>
+    <div class="bar"><span class="ok" style="width:60.7%"></span></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>Checks, and what each cost the score</h3>
+<ul class="flags"><li class="ok"><b>Fixed supply</b><span>0</span><em>mint authority has been revoked</em></li>
+<li class="ok"><b>Nobody can freeze you</b><span>0</span><em>freeze authority has been revoked</em></li>
+<li class="warn"><b>A handful of wallets hold most of it</b><span>−25</span><em>top 10 holders own 82.1% of supply</em></li>
+<li class="warn"><b>The deployer still holds a bag</b><span>−8</span><em>the deployer wallet holds 1.85% of supply</em></li>
+<li class="warn"><b>Some of the volume is not organic</b><span>−5</span><em>Jupiter&#x27;s organic score is medium</em></li></ul></div>
+
+<div class="card" style="margin-top:14px"><h3>Every number, and where it came from</h3>
+<table><tr><th>Supply</th><td>999,965,978 jellyjelly</td><td class="src">JUP</td></tr><tr><th>Mint authority</th><td>revoked — supply is fixed</td><td class="src">JUP/RPC</td></tr><tr><th>Freeze authority</th><td>revoked — nobody can freeze you</td><td class="src">JUP/RPC</td></tr><tr><th>Top 10 holders</th><td>82.1%</td><td class="src">JUP</td></tr><tr><th>Deployer wallet holds</th><td>1.85% · 1 tokens minted</td><td class="src">JUP</td></tr><tr><th>Holders</th><td>33,818</td><td class="src">JUP</td></tr><tr><th>Routed liquidity</th><td>$1.9M</td><td class="src">JUP</td></tr><tr><th>Deepest single pool</th><td>$0.0000</td><td class="src">GT</td></tr><tr><th>24h volume</th><td>$1.5M</td><td class="src">JUP</td></tr><tr><th>24h buys / sells</th><td>$869.8k / $673.5k</td><td class="src">JUP</td></tr><tr><th>Organic share of volume</th><td>0.3%</td><td class="src">JUP</td></tr><tr><th>Traders / net buyers, 24h</th><td>439 / 200</td><td class="src">JUP</td></tr><tr><th>Market age</th><td>681 days</td><td class="src">JUP/GT</td></tr><tr><th>48h high-low range</th><td>—</td><td class="src">GT</td></tr><tr><th>Fully diluted value</th><td>$51.8M</td><td class="src">JUP</td></tr></table></div>
+
+<footer>
+Read at 2026-12-11 14:30 UTC from Jupiter token API (JUP), GeckoTerminal onchain API (GT) and Solana mainnet RPC.
+This card measures what is checkable onchain. It is not an audit, it is not financial advice, and it says nothing
+about anyone's intent: a token can score well and still go to zero, and a careful team can score badly on age or
+liquidity alone. The scoring rule is written out in <span style="font-family:ui-monospace,Menlo,monospace">README.md</span>;
+regenerate this card with <span style="font-family:ui-monospace,Menlo,monospace">python3 check.py FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump</span>.
+</footer>
+</div></body></html>
