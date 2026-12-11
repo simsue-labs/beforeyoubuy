@@ -77,15 +77,42 @@ when, and where — nothing more.
 
 ## Sources
 
+Onchain pool, price and trade data are from **CoinGecko** — the GeckoTerminal onchain API, the
+part of the CoinGecko API that covers DEX pools (Solana network id `solana`). The card names
+CoinGecko wherever that data appears, as the Long Tail attribution guide asks, and every card's
+footer repeats the split.
+
 | tag | source | what it gives |
 |---|---|---|
 | JUP | Jupiter token API v2 (`lite-api.jup.ag/tokens/v2`) | supply, authorities, top-10 and deployer share, holder count, organic score, 24h flow and traders |
-| GT | GeckoTerminal onchain API (`api.geckoterminal.com/api/v2`, CoinGecko) | the deepest pool for the mint, its depth, its history, the trades behind the price impact |
+| GT | **CoinGecko** GeckoTerminal onchain API (`api.geckoterminal.com/api/v2`) | the deepest pool for the mint, its depth, its history, the trades behind the price impact |
 | RPC | Solana JSON-RPC (`api.mainnet-beta.solana.com`) | the mint account itself, as a cross-check on the authorities |
 
 Price impact is the constant-product estimate for a one-sided buy against the deepest
 pool's routed liquidity, `2·x/(L+x)`. It is an estimate: real routers split an order across
 pools, which usually makes the true impact smaller, never larger.
+
+## How the CoinGecko API is used
+
+The pool side of every card is CoinGecko data, asked for by mint address:
+
+- `GET /networks/solana/tokens/{mint}/pools` — every pool that trades the token: depth in USD,
+  24h volume, creation time, 24h price change. The deepest pool becomes the card's reference
+  market, and its depth is the denominator of the price-impact estimate.
+- `GET /pools/{pool}/trades` — the actual trades, used for the pool-level buy/sell split.
+- `GET /pools/{pool}/ohlcv/hour` — 48 hourly candles, used for the 48h range.
+
+A token that CoinGecko has no pool for gets a card that says so instead of guessing; that is
+itself a useful answer to "should I buy this".
+
+## How Solana is used
+
+The product is Solana-specific end to end: the input is a Solana mint address; the market
+context comes from Solana's onchain DEX pools; and the card reads the token's **mint account**
+directly from Solana mainnet (`getAccountInfo` with `jsonParsed`) to confirm what the mint can
+do — whether a mint authority or freeze authority still exists. That distinction, a Solana SPL
+token property, is the first thing the card checks, because it decides whether the issuer can
+change the rules on a holder.
 
 ## Files
 

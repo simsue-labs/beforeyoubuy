@@ -495,7 +495,7 @@ footer{{margin-top:26px;color:#6b7891;font-size:12px;line-height:1.7}}
 <table>{rows_html}</table></div>
 
 <footer>
-Read at {escape(x['as_of'])} from Jupiter token API (JUP), GeckoTerminal onchain API (GT) and Solana mainnet RPC.
+Read at {escape(x['as_of'])}. Onchain pool, price and trade data by CoinGecko (GeckoTerminal API, tagged <b>GT</b>); token supply, holder and flow data by Jupiter (tagged <b>JUP</b>); the mint account read directly from Solana mainnet RPC (tagged <b>RPC</b>).
 This card measures what is checkable onchain. It is not an audit, it is not financial advice, and it says nothing
 about anyone's intent: a token can score well and still go to zero, and a careful team can score badly on age or
 liquidity alone. The scoring rule is written out in <span style="font-family:ui-monospace,Menlo,monospace">README.md</span>;
