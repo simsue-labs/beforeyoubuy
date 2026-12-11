@@ -9,6 +9,8 @@ looks organic. One grade, and every number on the card names the source it came 
 
 **80-second walkthrough:** [YouTube — 80s](https://youtu.be/zx8n_jghihs) · same file in the repo: [docs/beforeyoubuy-demo.mp4](docs/beforeyoubuy-demo.mp4)
 
+> Built for the CoinGecko **Long Tail: Consumer Apps** track on Solana, 1–15 December 2026. This is new work: the first commit is 2026-12-11 and there is no earlier version of this project.
+
 ```bash
 python3 check.py <MINT_ADDRESS>            # writes out/<symbol>.html and out/<symbol>.json
 python3 check.py <MINT> --usd 1000         # price impact for a different order size
