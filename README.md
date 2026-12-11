@@ -7,11 +7,17 @@ what a normal buy would do to the price, whether the issuer can still mint or fr
 who holds the supply, which way the money moved in the last day, and whether the volume
 looks organic. One grade, and every number on the card names the source it came from.
 
+**80-second walkthrough:** [docs/beforeyoubuy-demo.mp4](docs/beforeyoubuy-demo.mp4)
+
 ```bash
 python3 check.py <MINT_ADDRESS>            # writes out/<symbol>.html and out/<symbol>.json
 python3 check.py <MINT> --usd 1000         # price impact for a different order size
 python3 check.py --gallery                 # rebuild every card in data/watchlist.json + index
 ```
+
+Pick any mint you like — `python3 check.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
+for Bonk, or a fresh address from Jupiter's `tokens/v2/recent`. The card is one HTML file with
+no external assets: open it, print it, or send it to someone.
 
 No API key, no wallet, no sign-up: it reads two public endpoints and one public RPC.
 
